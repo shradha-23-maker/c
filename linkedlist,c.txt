@@ -1,0 +1,266 @@
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+/* head is defined in main.c */
+extern struct Node *head;
+
+
+/* Insert a node at the beginning */
+void insertBeginning(int value)
+{
+    struct Node *newNode;
+
+    newNode = (struct Node *)malloc(sizeof(struct Node));
+
+    newNode->data = value;
+    newNode->prev = NULL;
+    newNode->next = head;
+
+    if (head != NULL)
+        head->prev = newNode;
+
+    head = newNode;
+}
+
+
+/* Insert a node at the end */
+void insertEnd(int value)
+{
+    struct Node *newNode;
+    struct Node *temp;
+
+    newNode = (struct Node *)malloc(sizeof(struct Node));
+
+    newNode->data = value;
+    newNode->next = NULL;
+
+    if (head == NULL)
+    {
+        newNode->prev = NULL;
+        head = newNode;
+        return;
+    }
+
+    temp = head;
+
+    while (temp->next != NULL)
+        temp = temp->next;
+
+    temp->next = newNode;
+    newNode->prev = temp;
+}
+
+
+/* Insert a node at the specified position */
+void insertPosition(int value, int position)
+{
+    struct Node *newNode;
+    struct Node *temp;
+    int i;
+
+    if (position <= 0)
+    {
+        printf("Invalid position\n");
+        return;
+    }
+
+    if (position == 1)
+    {
+        insertBeginning(value);
+        return;
+    }
+
+    if (head == NULL)
+    {
+        printf("Invalid position\n");
+        return;
+    }
+
+    temp = head;
+
+    for (i = 1; i < position - 1 && temp != NULL; i++)
+        temp = temp->next;
+
+    if (temp == NULL)
+    {
+        printf("Invalid position\n");
+        return;
+    }
+
+    newNode = (struct Node *)malloc(sizeof(struct Node));
+
+    newNode->data = value;
+    newNode->prev = temp;
+    newNode->next = temp->next;
+
+    if (temp->next != NULL)
+        temp->next->prev = newNode;
+
+    temp->next = newNode;
+}
+
+
+/* Delete the first node */
+void deleteBeginning(void)
+{
+    struct Node *temp;
+
+    if (head == NULL)
+    {
+        printf("List is empty\n");
+        return;
+    }
+
+    temp = head;
+    head = head->next;
+
+    if (head != NULL)
+        head->prev = NULL;
+
+    free(temp);
+}
+
+
+/* Delete the last node */
+void deleteEnd(void)
+{
+    struct Node *temp;
+
+    if (head == NULL)
+    {
+        printf("List is empty\n");
+        return;
+    }
+
+    temp = head;
+
+    while (temp->next != NULL)
+        temp = temp->next;
+
+    if (temp->prev != NULL)
+        temp->prev->next = NULL;
+    else
+        head = NULL;
+
+    free(temp);
+}
+
+
+/* Delete the node at the specified position */
+void deletePosition(int position)
+{
+    struct Node *temp;
+    int i;
+
+    if (head == NULL)
+    {
+        printf("List is empty\n");
+        return;
+    }
+
+    if (position <= 0)
+    {
+        printf("Invalid position\n");
+        return;
+    }
+
+    if (position == 1)
+    {
+        deleteBeginning();
+        return;
+    }
+
+    temp = head;
+
+    for (i = 1; i < position && temp != NULL; i++)
+        temp = temp->next;
+
+    if (temp == NULL)
+    {
+        printf("Invalid position\n");
+        return;
+    }
+
+    if (temp->prev != NULL)
+        temp->prev->next = temp->next;
+
+    if (temp->next != NULL)
+        temp->next->prev = temp->prev;
+
+    free(temp);
+}
+
+
+/* Display the list from beginning to end */
+void displayForward(void)
+{
+    struct Node *temp;
+
+    if (head == NULL)
+    {
+        printf("List is empty\n");
+        return;
+    }
+
+    temp = head;
+
+    while (temp != NULL)
+    {
+        printf("%d ", temp->data);
+        temp = temp->next;
+    }
+
+    printf("\n");
+}
+
+
+/* Display the list from end to beginning */
+void displayBackward(void)
+{
+    struct Node *temp;
+
+    if (head == NULL)
+    {
+        printf("List is empty\n");
+        return;
+    }
+
+    temp = head;
+
+    while (temp->next != NULL)
+        temp = temp->next;
+
+    while (temp != NULL)
+    {
+        printf("%d ", temp->data);
+        temp = temp->prev;
+    }
+
+    printf("\n");
+}
+
+
+/* Search an element in the list */
+void searchElement(int value)
+{
+    struct Node *temp;
+    int position = 1;
+
+    temp = head;
+
+    while (temp != NULL)
+    {
+        if (temp->data == value)
+        {
+            printf("Element found at position %d\n", position);
+            return;
+        }
+
+        temp = temp->next;
+        position++;
+    }
+
+    printf("Element not found\n");
+}
+```
